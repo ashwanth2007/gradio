@@ -53,6 +53,19 @@ describe("is_valid_mimetype", () => {
 		expect(is_valid_mimetype("audio/ogg", "tone", "")).toBe(false);
 	});
 
+	test("accepts Ogg audio that Firefox reports as application/ogg", () => {
+		const audio_accept = "audio/ogg,audio/opus,audio/*,.ogg,.oga,.opus";
+		expect(is_valid_mimetype(audio_accept, "tone.ogg", "application/ogg")).toBe(
+			true
+		);
+		expect(is_valid_mimetype(audio_accept, "tone.oga", "application/ogg")).toBe(
+			true
+		);
+		expect(is_valid_mimetype("audio/*", "tone.ogg", "application/ogg")).toBe(
+			false
+		);
+	});
+
 	test("accepts a comma-separated string or an array", () => {
 		expect(is_valid_mimetype(".png, .nii.gz", "brain.nii.gz", "")).toBe(true);
 		expect(is_valid_mimetype([".png", ".nii.gz"], "brain.nii.gz", "")).toBe(
