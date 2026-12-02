@@ -41,6 +41,18 @@ describe("is_valid_mimetype", () => {
 		expect(is_valid_mimetype(null, "anything.xyz", "")).toBe(true);
 	});
 
+	test("matches an exact mime type", () => {
+		expect(
+			is_valid_mimetype("audio/ogg, audio/wav", "tone.ogg", "audio/ogg")
+		).toBe(true);
+		expect(
+			is_valid_mimetype(["application/pdf"], "doc.pdf", "application/pdf")
+		).toBe(true);
+		expect(is_valid_mimetype("audio/ogg", "tone.ogg", "AUDIO/OGG")).toBe(true);
+		expect(is_valid_mimetype("audio/ogg", "tone.wav", "audio/wav")).toBe(false);
+		expect(is_valid_mimetype("audio/ogg", "tone", "")).toBe(false);
+	});
+
 	test("accepts a comma-separated string or an array", () => {
 		expect(is_valid_mimetype(".png, .nii.gz", "brain.nii.gz", "")).toBe(true);
 		expect(is_valid_mimetype([".png", ".nii.gz"], "brain.nii.gz", "")).toBe(

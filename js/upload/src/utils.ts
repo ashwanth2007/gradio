@@ -22,12 +22,16 @@ export function is_valid_mimetype(
 	}
 
 	const file_name = uploaded_file_name.toLowerCase();
+	const file_type = uploaded_file_type.toLowerCase();
 	return (
 		acceptArray.some((type) => {
 			if (!type.startsWith(".")) return false;
 			const ext = type.toLowerCase();
 			return file_name.length > ext.length && file_name.endsWith(ext);
 		}) ||
+		acceptArray.some(
+			(type) => file_type !== "" && type.toLowerCase() === file_type
+		) ||
 		acceptArray.some((type) => {
 			const [category] = type.split("/").map((s) => s.trim());
 			return (
